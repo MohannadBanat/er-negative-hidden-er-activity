@@ -45,11 +45,11 @@ P = d.paragraphs
 title = L[0].lstrip("# ").strip()
 set_runs(P[0], "Article"); set_runs(P[1], title)
 AUTHORS = [("Alia Abu Kiwan", "1", False), ("Hamza Abu Owida", "2", True), ("Areen Arabiat", "3", False),
-           ("Mohannad Banat", "2", False), ("Manal Abbas", "1", True)]
+           ("Mohannad Banat", "2", False), ("Manal A. Abbas", "1", True)]
 AFFS = ["Department of Medical Laboratory Sciences, Faculty of Allied Medical Sciences, Al-Ahliyya Amman University, Amman 19328, Jordan",
         "Department of Medical Engineering, Faculty of Engineering, Al-Ahliyya Amman University, Amman 19328, Jordan",
         "Department of Communications and Computer Engineering, Faculty of Engineering, Al-Ahliyya Amman University, Amman 19328, Jordan"]
-CORR = "Correspondence: h.abuowida@ammanu.edu.jo (H.A.O.); m.abbas@ammanu.edu.jo (M.A.)"
+CORR = "Correspondence: h.abuowida@ammanu.edu.jo (H.A.O.); m.abbas@ammanu.edu.jo (M.A.A.)"
 a = P[2]
 for r in list(a.runs): r._r.getparent().remove(r._r)
 for k, (nm, af, star) in enumerate(AUTHORS):

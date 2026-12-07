@@ -301,12 +301,118 @@ def renumber(text, label=""):
             parts.append(str(ns[i]) if j == i else (f"{ns[i]},{ns[j]}" if j == i + 1 else f"{ns[i]}–{ns[j]}")); i = j + 1
         return "\\[" + ",".join(parts) + "\\]"
     return TOK.sub(fmt, text), order
+
+# ---------------------------------------------------------------- methods corrections, 7 December 2026 (wording only; no number changes)
+def rep(s, a, b):
+    assert s.count(a) == 1, (s.count(a), a[:60]); return s.replace(a, b)
+txt = rep(txt, "as implemented in tidyestimate (single-sample GSEA on within-sample ranks, weight 0.25;",
+          "re-implemented in Python following the procedure and gene list of the tidyestimate package (single-sample GSEA on within-sample ranks, weight 0.25;")
+txt = rep(txt, "Because the ESTIMATE purity formula was calibrated on Affymetrix data,",
+          "The implementation was checked against the scores that the package publishes for its own example data (10 tumours): the two agreed to within one score unit on scores that range over about 2900 units (Pearson r above 0.999999), with 10,366 genes passing our replication of the package's gene filter against the package's 10,364. Because the ESTIMATE purity formula was calibrated on Affymetrix data,")
+txt = rep(txt, "Analyses used Python 3.13 (pandas, NumPy, SciPy, statsmodels, scikit-learn), with random seed 20261025.",
+          "Analyses used Python 3.13 with pandas 3.0.5, NumPy 2.5.3, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, pyreadr 0.5.8, pyarrow 26.0.0 and Matplotlib 3.11.2, with random seed 20261025.")
+txt = rep(txt, "Tumours with missing ER status (n = 200) were excluded.",
+          "Tumours with missing ER status (n = 200) were excluded. The sample size was fixed by the public deposit: every eligible tumour and every replicate pair was used, and no sample-size calculation was made.")
+txt = rep(txt, "with the applicable items of the REMARK guidelines",
+          "with a completed checklist in Table S6, and with the applicable items of the REMARK guidelines")
+txt = rep(txt, "24 November 2026, 22:34 UTC), which was pushed",
+          "24 November 2026, 22:34 UTC, which was 25 November in Amman, the date in the file name), which was pushed")
+txt = rep(txt, "Supplementary Note S1: Exploratory background", "Table S6: GRRAS reporting checklist; Supplementary Note S1: Exploratory background")
+SUPP = SUPP.rstrip("\n") + """
+
+**Table S6.** Reporting checklist: Guidelines for Reporting Reliability and Agreement Studies (GRRAS). Section numbers refer to the main text. The "raters" of the guideline correspond here to repeated sequencing libraries of the same tumour.
+
+| Item | GRRAS recommendation | Where reported |
+| --- | --- | --- |
+| 1 | Title and abstract identify the study as one of reliability or agreement | Title; Abstract (Methods) |
+| 2 | Name and describe the measurement of interest | Sections 1 and 2.3 |
+| 3 | Specify the subject population of interest | Sections 2.1, 2.2 and 2.7; Table 1 |
+| 4 | Specify the rater population of interest | Not applicable: no human raters. Replicate libraries and sequencing platforms are described in Sections 2.2 and 2.4 |
+| 5 | Describe what is already known about reliability and agreement, and give a rationale | Section 1 |
+| 6 | Explain how the sample size was chosen; state the number of subjects and of replicate observations | Section 2.2 (fixed by the public deposit; no calculation) |
+| 7 | Describe the sampling method | Sections 2.2 and 2.7 (all eligible tumours in each public series) |
+| 8 | Describe the measurement process | Sections 2.2 to 2.4 |
+| 9 | State whether measurements were made independently | Section 2.2 (separate libraries of the same tumour, as deposited by the source study) |
+| 10 | Describe the statistical analysis | Sections 2.4 to 2.9 |
+| 11 | State the actual number of subjects and replicate observations included | Sections 3.1 and 3.2; Table 3 |
+| 12 | Describe the characteristics of the sample | Table 2; Table 6 |
+| 13 | Report estimates of reliability and agreement with measures of uncertainty | Section 3.2; Table 3; Table S2 |
+| 14 | Discuss the practical relevance of the results | Section 4 |
+| 15 | Provide detailed results where possible | Tables S1 and S2; public code and results files (Section 2.9) |
+"""
+
+# ---------------------------------------------------------------- co-author round and second check, 7 December 2026 (no number changes)
+# co-author edits (M.A.A.)
+txt = rep(txt, 'Hormone therapy for breast cancer is offered when a tissue stain shows the oestrogen receptor. Tumours with a negative stain are not offered it. Gene-activity data sometimes suggest that the receptor is still at work in',
+          'Hormone (endocrine) therapy for breast cancer is recommended when a tissue stain shows the oestrogen receptor. Tumours with a negative stain are considered ineligible for it. Gene-activity data sometimes suggest that the receptor is still active in')
+txt = rep(txt, "Transcriptomic oestrogen-receptor (ER) activity", "Transcriptomic oestrogen receptor (ER) activity")
+txt = rep(txt, "Oestrogen-receptor (ER) status, assessed", "Oestrogen receptor (ER) status, assessed")
+txt = rep(txt, "(TNBC) when HER2 is also negative.", "(TNBC) when progesterone receptor (PR) and HER2 are also negative.")
+txt = rep(txt, "Normal breast luminal epithelium expresses ER,", "A subset of normal breast luminal epithelium expresses ER,")
+txt = rep(txt, "A.A., M.B. and M.A.;", "A.A., M.B. and M.A.A.;")
+txt = rep(txt, "and a second set of 508 tumours.", "and a second set of 508.")
+txt = rep(txt, "the joint call agreed in 135/136 replicate pairs. No HEA", "the joint call agreed in 135/136 pairs. No HEA")
+txt = rep(txt, "the difference from SCAN-B was 15.0 percentage points (8.3–21.6).", "the difference from SCAN-B was 15.0 points (8.3–21.6).")
+# Section 3.1: the paragraph on threshold uncertainty belongs after the list it had split
+_m = re.search(r"The Wilson interval treats the thresholds as known\..*?\n\n", txt, flags=re.S); assert _m
+_p = _m.group(0); txt = txt.replace(_p, "")
+_a = re.search(r"- \*\*concordant ER-negative:\*\*[^\n]*\n\n", txt); assert _a
+txt = txt[:_a.end()] + _p + txt[_a.end():]
+# one value, two simulation runs
+txt = rep(txt, "(constant: 0.81; quintile model: 1.02)", "(constant: 0.81, against 0.82 in the original run of Section 3.2, which used other random draws; quintile model: 1.02)")
+# Reviewer 1, comment 7
+txt = rep(txt, "On RNA these nine were indistinguishable from ER-positive disease (Figure 1).", "By ESR1 expression these nine lay within the main range of IHC ER-positive tumours (Figure 1).")
+# Reviewer 1, comment 9: only the three papers listed in the report are cited
+txt = rep(txt, ", and work on data-driven cut-off selection shows that a chosen cut-off needs to be evaluated in separate data [@Majd].", ".")
+txt = rep(txt, " Deconvolution of the bulk profiles against a single-cell reference is a further option, but its accuracy falls when the reference does not match the target cohort [@Thomo], and neither public deposit includes matched single-cell data.", "")
+# English
+txt = rep(txt, "**Methods:** Reproducibility and agreement study of public data.", "**Methods:** This was a reproducibility and agreement study of public data.")
+txt = rep(txt, "We audited whether such a ", "We audited whether a ")
+txt = rep(txt, "HEA was called in 20/241 SCAN-B tumours (8.3%", "HEA was called in 20/241 tumours (8.3%")
+txt = rep(txt, "During the preparation of this manuscript/study,", "During the preparation of this manuscript,")
+txt, _n = re.subn(r" \(range ([^()]+)\)\)", r"; range \1)", txt); assert _n >= 4, _n
+txt = rep(txt, "R² -0.02 (-0.05 to 0.00)", "R² −0.02 (−0.05 to 0.00)")
+txt = rep(txt, " We did not predict this. The comparison has limits.", " We did not predict this.\n\nThe comparison has limits.")
+txt = rep(txt, " The external validation is also asymmetric.", "\n\nThe external validation is also asymmetric.")
+txt = rep(txt, " Finally, the larger \"activity without ESR1\" group", "\n\nThe larger \"activity without ESR1\" group")
+# Reviewer 1, comment 5: the common-gene-set comparison is shown in Table 6 as well
+txt = rep(txt, "| **PAM50 of HEA tumours** |  |  |",
+          "| **HEA on a common gene set with matched reference groups (amendment A5)** |  |  |\n| 9232 common genes; SCAN-B restricted to HER2-negative tumours | 42/205 (20.5%; 15.5–26.5) | 9/165 (5.5%; 2.9–10.0) |\n| Difference, percentage points (Newcombe 95% CI) | 15.0 (8.3–21.6) |  |\n| **PAM50 of HEA tumours** |  |  |")
+# use of generative AI: the authors' role is stated first and in full
+_ai0 = txt[txt.index("The authors chose the research question, the datasets and the rules for analysis and reporting. They directed each step"):txt.index("The authors take full responsibility for the content.")]
+txt = txt.replace(_ai0, """Generative AI was used in this work as an assistant that carried out tasks set by the authors. The authors conceived the study and chose the research question and the datasets. They set the rules for analysis and reporting, decided which analyses were run, interpreted the results, and decided what the article claims. Each task was given to the tool as a specific instruction from the authors. The tool took no decision on the design, the conduct or the conclusions of the study, and nothing it produced was used until the authors had reviewed and approved it. The analyses added after co-author review were requested by the authors; those added in revision were requested by the reviewers.
+
+Claude (Anthropic; models claude-opus-5-5 and claude-fable-5-2) was used, on the authors' instructions, for the following tasks:
+
+- searching the literature;
+- writing and running analysis code to the authors' specifications;
+- drawing the figures to the authors' specifications;
+- preparing draft wording, which the authors reviewed and edited;
+- in revision, checking the reviewers' statements against the code, running the analyses the reviewers requested, and preparing draft wording for the revised text and the responses, which the authors reviewed and edited.
+
+""")
+txt = rep(txt, "the authors used Claude (Anthropic; models claude-opus-5-5 and claude-fable-5-2), under their direction, for literature searching, writing and running analysis code, producing figures and drafting text, in the original version and in this revision, including the responses to the reviewers. The authors directed this work at each step. The authors have reviewed",
+          "the authors used Claude (Anthropic; models claude-opus-5-5 and claude-fable-5-2) as an assistant, on their instructions, for literature searching, writing and running analysis code, drawing figures and preparing draft wording, in the original version and in this revision, including the responses to the reviewers. The authors took every decision on the design, conduct and conclusions of the study (Section 2.10). The authors have reviewed")
 main, order = renumber(txt)
 main = main.rstrip("\n") + "\n\n## References\n\n" + "\n".join(f"{i + 1}. {REFS[k]}" for i, k in enumerate(order)) + "\n"
 supp, sorder = renumber(SUPP)
 supp = supp.rstrip("\n") + "\n\n## References for Supplementary Note S1\n\n" + "\n".join(f"{i + 1}. {REFS[k]}" for i, k in enumerate(sorder)) + "\n"
 main = main.replace("[image:", "&#91;image:"); supp = supp.replace("[image:", "&#91;image:")
 main = main.replace("&#91;&#91;image:", "&#91;image:").replace("&&#91;image:", "&#91;image:")
+# descriptive group label (Reviewer 1, comment 7); Table 6 columns in the order of Table 4
+def relabel(s): return s.replace("Silent ESR1", "ESR1 without activity").replace("silent ESR1", "ESR1 without activity")
+main, supp = relabel(main), relabel(supp)
+_i = main.index("**Table 6.**"); _j = main.index("\n\n", main.index("| Measure |", _i)); _blk = main[_i:_j]; _rows = []
+for _l in _blk.split("\n"):
+    if _l.startswith("|"):
+        _c = [c.strip() for c in _l.strip().strip("|").split("|")]
+        if _c[0].startswith("Difference, percentage points"): _c[2], _c[1] = "", _c[1]
+        else: _c[1], _c[2] = _c[2], _c[1]
+        _l = "| " + " | ".join(_c) + " |"
+    _rows.append(_l)
+_blk2 = "\n".join(_rows).replace("External cohort (GSE25066) beside SCAN-B.", "SCAN-B beside the external cohort (GSE25066).")
+assert "SCAN-B beside the external cohort" in _blk2
+main = main.replace(_blk, _blk2)
 open(OUTM, "w", encoding="utf8").write(main); open(OUTS, "w", encoding="utf8").write(supp)
 dropped = [k for k in REFS if k not in order]
 print("main refs:", len(order), "| supp refs:", len(sorder), "| submitted refs no longer in main:", dropped)

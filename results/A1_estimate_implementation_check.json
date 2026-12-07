@@ -1,0 +1,16 @@
+{
+ "tidyestimate_commit": "7f98f86",
+ "n_samples": 10,
+ "genes_after_filter": 10366,
+ "genes_reported_by_package": 10364,
+ "aliases_matched": 463,
+ "aliases_reported_by_package": 461,
+ "n_stromal": 141,
+ "n_immune": 141,
+ "gene_sets_identical_to_package": true,
+ "max_abs_diff_stromal": 0.9453505957669677,
+ "max_abs_diff_immune": 0.9237842268130407,
+ "max_rel_diff": 0.014272204523503872,
+ "pearson_stromal": 0.9999999992053045,
+ "pearson_immune": 0.9999999992681624
+}

@@ -80,3 +80,15 @@ The GEO supplementary expression file (MD5 4362d1d9b5e80a6e1409cd7b9dc4a0ab) was
 ## 2026-11-28 — title and one citation (no analysis changed)
 - Title changed at the authors' request to "Stability and Reproducibility of Transcriptomic Hidden Oestrogen-Receptor Activity in ER-Negative Breast Cancer: An Agreement Study in Two Public Cohorts".
 - Thomo et al. 2026 (Trans. Mach. Learn. Res.) cited in the Discussion paragraph on composition, after the authors supplied the paper; the reference list now has 52 entries.
+
+## 2026-12-07 — second check of the revision (wording, labels and one software check; no result changed)
+- **Software check, not an analysis of study data.** The Python ESTIMATE code of script 08 was run on the example data bundled with tidyestimate (commit 7f98f86) and compared with the stromal and immune scores printed in that package's README (script 34; results/A1_estimate_implementation_check.json). Maximum absolute difference 0.95 score units on scores spanning about 2900; Pearson r above 0.999999 for both scores. The remaining difference is consistent with the gene filter: our replication of the package's alias matching kept 10,366 genes, the package 10,364. The R package itself was not run.
+- **Methods wording.** Section 2.5 now says the scores were re-implemented in Python following tidyestimate, and reports this check. Section 2.9 lists package versions. Section 2.2 states that the sample size was fixed by the public deposit. A GRRAS checklist was added as Table S6.
+- **Group label.** "Silent ESR1" is now "ESR1 without activity" in the text, tables and Figures 1 and 3 (script 35). The key in the results files remains silent_ESR1.
+- **Figures 1 and 3 redrawn** (script 35): threshold lines labelled; PAM50 subtypes given colours distinct from the group colours. No data changed.
+- **Table 6** now also shows the common-gene-set comparison of amendment A5 and lists SCAN-B first, as in Table 4.
+- **Text.** Section 3.1 reordered; one sentence in Section 3.4 reworded ("lay within the main range of IHC ER-positive tumours"); the two values 0.82 and 0.81 for the expected number of changed HEA calls are identified as two simulation runs; long Discussion paragraphs divided.
+- **Citations.** The reviewer's report lists three suggested papers; the two further papers cited on 25 and 28 November (Majd et al. 2024; Thomo et al. 2026) were removed. The main reference list has 50 entries.
+- **Co-author edits (M.A.A.).** "Oestrogen receptor" without a hyphen, in the title as well; author name "Manal A. Abbas"; Simple Summary opening reworded; progesterone receptor added to the definition of triple-negative; "a subset of" normal luminal epithelium expresses ER.
+- **Use of generative AI.** Section 2.10 and the Acknowledgments reworded to state the authors' role first.
+

@@ -6,12 +6,13 @@ i_sum=body.index('## Summary of the main changes'); i_ai=body.index('## Use of g
 head=body[:i_sum]; summ=body[i_sum:i_ai].strip(); ai=body[i_ai:i1].strip(); R={1:body[i1:i2],2:body[i2:i3],3:body[i3:]}
 ms=[l for l in head.strip().split('\n\n') if l.startswith('**Manuscript') or l.startswith('**Previous') or l.startswith('**Journal')]
 intro={1:"We thank the reviewer for a careful and constructive report. The reviewer examined our public code and results, and every statement of fact in the report that we could check was correct. We have corrected the manuscript accordingly, and we say plainly below where our submitted text claimed more than the data support.",
-       2:"We thank the reviewer for a careful and constructive report. We agree with the main concern, that the objectives, the analyses and the conclusions needed to be brought into line, and the manuscript has been restructured for that purpose.",
+       2:"We thank the reviewer for the clear and constructive report. Its central point, that the objectives, the analyses and the conclusions must line up, guided the restructuring of the manuscript. Each comment is answered below with the place where the change can be found.",
        3:"We thank the reviewer for a careful and constructive report. The requests to check the references and to clarify the status of the analysis plan each led to a correction that we would not otherwise have made."}
 ai_short="## Use of generative AI\n\nGenerative AI (Claude, Anthropic) was used as an assistant that carried out tasks set by the authors, in the first draft and in this revision, including the preparation of draft wording for these responses. The authors decided the content of each response, reviewed and edited the wording, and take full responsibility for it. Section 2.10 and the Acknowledgments of the manuscript describe this use in full."
-a="While checking the references for Reviewer 3 we found that the reference we had used for miR-221/222 has been retracted (see Reviewer 3, comment 4)."
+a="While checking the references for Reviewer 3, we found that one reference used in this part had been retracted. It has been replaced (see our response to Reviewer 3, comment 4)."
 assert a in R[2]
 R[2]=R[2].replace(a,"While checking all references in this revision we found that the reference we had used for miR-221/222 (Zhao et al., *J. Biol. Chem.* 2008) was retracted in 2016. It has been removed and replaced by an independent study (Di Leva et al., *J. Natl. Cancer Inst.* 2010), and the Supplementary Note says so. Neither microRNA differed between tumour and normal tissue, so no result depended on it.")
+assert intro[2] in R[2]; R[2]=R[2].replace(intro[2]+"\n\n","")
 a="Please see the statement at the start of this letter."; assert a in R[3]
 R[3]=R[3].replace(a,"Please see the statement above, under \"Use of generative AI in this revision\".")
 ai3=ai.replace("Reviewer 3 asked for a complete statement.","The reviewer asked for a complete statement.")

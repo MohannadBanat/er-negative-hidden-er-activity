@@ -23,7 +23,7 @@ REPLY = {
  23: BOLD,
  24: "Checked. The entries listed here are the short titles of the figures, tables and note in the Supplementary Materials file and are consistent with them.",
  25: "The funder is Al-Ahliyya Amman University, Amman, Jordan. There is no grant or funding number. The statement is correct as it stands.",
- 26: "Added: (accessed on 16 December 2026).",
+ 26: "Added: (accessed on 16 December 2026) for the repository link. An access date, (accessed on 10 November 2026), has also been added for the GEO accessions.",
  27: "Confirmed. No individual is named in this section; it acknowledges institutional support and the authors of the public datasets.",
  29: "Checked. The added author names in all highlighted references were compared with the publishers' records (Crossref and PubMed) and are correct, with one exception: in reference 38 (Hatzis et al.) the tenth author is \"Wang, H.\", not \"Booser, J.D.\". This has been corrected with Track Changes.",
  30: "Confirmed. The author list agrees with the PubMed record.",
@@ -97,6 +97,13 @@ tracked(run_in("A check for a normal-tissue-like signal.", "the proportion"), "t
 tracked(run_in("RNA-seq (Illumina", "500"), "", "; Illumina, San Diego, CA, USA"); tracked(run_in("RNA-seq (Illumina", "Illumina "), "Illumina ", ""); done.append("manufacturer")
 # reference 38
 tracked(run_in("Hatzis, C.; Pusztai, L.", ", J.D.; et al."), "J.D.", "H."); tracked(run_in("Hatzis, C.; Pusztai, L.", ", E.; Booser"), "Booser", "Wang"); done.append("Hatzis")
+# access date of the GEO accessions (the date given in Section 2.2), inserted inside the run, after the last accession
+def insert_after(run, anchor, text):
+    ts = run.findall(q("t")); assert len(ts) == 1, tx(run); t = ts[0].text; assert t.count(anchor) == 1, t; i = t.index(anchor) + len(anchor)
+    parts = [mkrun(run, t[:i], None), mkrun(run, text, "ins")] + ([mkrun(run, t[i:], None)] if t[i:] else [])
+    for p_ in parts: run.addprevious(p_)
+    run.getparent().remove(run)
+insert_after(run_in("Data Availability Statement", "GSE337500"), "GSE337500", " (accessed on 10 November 2026)"); done.append("GEO access date")
 # access date of the repository
 tracked(run_in("Data Availability Statement", "https://github.com/MohannadBanat/er-negative-hidden-er-activity"), "", "(accessed on 16 December 2026) "); done.append("accessed")
 # bold removed from the highlighted run-in headings (tracked formatting change); table sub-headings and section labels keep their bold
